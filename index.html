@@ -69,6 +69,7 @@ button.u-tile{cursor:pointer}
 .u-sel{appearance:none;-webkit-appearance:none;box-sizing:border-box;border:1px solid #868685;border-radius:10px;padding:0 44px 0 16px;font:400 16px/24px Inter,system-ui,sans-serif;letter-spacing:-.176px;color:#454745;cursor:pointer;outline:none;
   background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23454745' stroke-width='1.5'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center}
 .u-sel.has{color:#0E0F0C}.u-sel:focus{border:2px solid #163300;padding-left:15px}.u-sel.bad{border:2px solid #A8200D;padding-left:15px}
+.u-txt.clip{text-overflow:clip}
 .u-txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:Inter,system-ui,sans-serif;color:#0E0F0C}
 .u-j16{font-size:16px;line-height:24px;letter-spacing:-.13px}
 .u-j16b{font-size:16px;line-height:26px;font-weight:600;letter-spacing:-.08px}
@@ -138,7 +139,7 @@ P.forEach((p,i)=>{
 /* Real inputs for the Jars with Interest flow. Coordinates are 1728-wide frame px (Figma). */
 const ST={name:'',amt:'',icon:null,tog:[false,false],radio:{src:0,inc:0},jar:{topups:[],day:0},kyc:false,flow:'',pendingAmt:0,lastAmt:0};
 try{Object.assign(ST,JSON.parse(sessionStorage.getItem('wxst')||'{}'))}catch(e){}
-const save=()=>{try{sessionStorage.setItem('wxst',JSON.stringify(ST))}catch(e){}};
+let NOSAVE=false;const save=()=>{if(NOSAVE)return;try{sessionStorage.setItem('wxst',JSON.stringify(ST))}catch(e){}};
 setInterval(save,800);addEventListener('pagehide',save);
 const PID=id=>P.findIndex(p=>p.id===id);
 const SRC=['Employment','Self-employment','Savings and investments','Pension','Support from friends and family','Legal and inheritance','Loans and grants','Property','Government benefits and support'];
@@ -265,21 +266,25 @@ const jarName=()=>ST.name.trim()||'Saving';
 const dOf=n=>{const d=new Date(BASE);d.setDate(d.getDate()+n);return d};
 const dDay=n=>dOf(n).toLocaleDateString('en-GB',{day:'numeric',month:'long'});
 const dClock=n=>dOf(n).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const onDay=x=>{let d=x.day,n=0;while(n<2){d++;const w=dOf(d).getDay();if(w!==0&&w!==6)n++}return d};   // 2 UAE working days (Sat-Sun weekend)
 const plus=v=>'+ '+fmtShort(Math.round(v*100)/100)+' AED';
 function sim(){const J=ST.jar,rows=[],series=[];let bal=0,tot=0,today=0;
   for(let t=0;t<=J.day;t++){
-    if(t>0){const on=J.topups.filter(x=>x.day<=t-3).reduce((a,x)=>a+x.amt,0)+tot;const i=on*RATE/365;   // day t-1 earned, credited on t
+    if(t>0){const on=J.topups.filter(x=>onDay(x)<=t-1).reduce((a,x)=>a+x.amt,0)+tot;const i=on*RATE/365;   // day t-1 earned, credited on t
       if(i>0){bal+=i;tot+=i;rows.push({k:'int',day:t,amt:i});if(t===J.day)today=i}}
     J.topups.forEach(x=>{if(x.day===t){bal+=x.amt;rows.push({k:'top',day:t,amt:x.amt})}});
     if(J.topups.length&&t>=Math.min(...J.topups.map(x=>x.day)))series.push(bal);}
-  const pend=J.topups.filter(x=>x.day+2>J.day);const startsOn=pend.length?Math.min(...pend.map(x=>x.day+2)):null;
-  return {bal,tot,today,rows:rows.reverse(),series,startsOn,earning:J.topups.some(x=>x.day+2<=J.day)}}
+  const pend=J.topups.filter(x=>onDay(x)>J.day);const startsOn=pend.length?Math.min(...pend.map(onDay)):null;
+  return {bal,tot,today,rows:rows.reverse(),series,startsOn,earning:J.topups.some(x=>onDay(x)<=J.day)}}
 function flag(par,r,pid,pos){const f=E('div','j-flag',r,par);const p=P[PID(pid)];f.style.backgroundImage='url('+p.src+')';f.style.backgroundPosition=pos;return f}
 function startTopup(back){ST.flow=back||'jar';ST.amt='';save();go(PID('jars-18'))}
 Object.assign(UI,{
  'jars-11':(L,s)=>{
    const nm=textOver(L,[516,132,420,24],'u-j16','#fff'),hd=textOver(L,[470,189,520,50],'j-bal','#fff');
    const main=E('div','u-cover',[466,300,708,780],L),side=E('div','u-cover',[1205,552,352,528],L);
+   const toHome=()=>ST.jar.topups.length?go(PID('jars-23')):history.back();
+   const bk=E('button','u-hit',[337,42,48,48],L);bk.setAttribute('aria-label','Back');bk.onclick=toHome;
+   const hm=E('button','u-hit',[24,129,247,47],L);hm.setAttribute('aria-label','Home');hm.onclick=()=>go(PID(ST.jar.topups.length?'jars-23':'jars-01'));
    const add=E('button','u-hit',[1263,195,76,95],L);add.setAttribute('aria-label','Add money');add.onclick=()=>startTopup();
    [['Move',1363],['Send',1463]].forEach(([t,x])=>{const b=E('button','u-hit',[x,195,76,95],L);b.setAttribute('aria-label',t);b.onclick=()=>toast(t+' isn’t part of this demo.')});
    function render(){const has=ST.jar.topups.length>0,S=sim();
@@ -291,8 +296,8 @@ Object.assign(UI,{
      // currencies
      const c1=E('div','j-card',null,col);const h=E('div','j-head',null,c1);E('div','j-h',null,h,'Currencies');const ac=E('button','j-pill',null,h,'Add currency');ac.onclick=()=>go(PID('jars-12'));
      const row=(fl,amt,sub,onclick)=>{const r=E(onclick?'button':'div','j-row',null,c1);fl(r);const t=E('div','j-rt',null,r);E('div','j-t1',null,t,amt);E('div','j-t2',null,t,sub);E('i','j-chev',null,r);if(onclick)r.onclick=onclick;return r};
-     row(r=>flag(r,null,'jars-12','-603px -309px'),fmtShort(Math.round(S.bal*100)/100)+' AED','UAE dirham • '+status);
-     row(r=>flag(r,null,'jars-11','-497px -404px'),'0 USD','United States dollar • Earn a 4.6% variable rate');
+     row(r=>flag(r,null,'jars-12','-603px -309px'),fmtShort(Math.round(S.bal*100)/100)+' AED','UAE dirham • '+status,()=>go(PID('jars-14')));
+     row(r=>flag(r,null,'jars-11','-497px -404px'),'0 USD','United States dollar • Earn a 4.6% variable rate',()=>go(PID('jars-09')));
      E('p','j-disc',null,c1,'Past performance doesn’t guarantee growth and capital may be at risk. For more details on how the rate is calculated, choose a currency.');
      // transactions
      const c2=E('div','j-card',null,col);E('div','j-head',null,c2).appendChild(E('div','j-h',null,null,'Transactions'));
@@ -315,8 +320,8 @@ Object.assign(UI,{
    const ok=E('button','u-hit',[733,680,262,48],L);ok.setAttribute('aria-label','OK');ok.onclick=()=>{const to=ST.flow==='home'?'jars-23':ST.flow==='jar'?'jars-11':'jars-23';ST.flow='';save();go(PID(to))};
    s.push(()=>{if(ST.pendingAmt>0){ST.jar.topups.push({amt:ST.pendingAmt,day:ST.jar.day});ST.lastAmt=ST.pendingAmt;ST.pendingAmt=0;ST.kyc=true;save()}
      t.textContent=`That’s ${fmtShort(ST.lastAmt||100)} AED added to ${jarName()}. After your top-up arrives, it’ll take up to 2 working days for Interest to turn on. You can keep using your money in the meantime.`})},
- 'jars-23':(L,s)=>{const tot=textOver(L,[568,153,260,32],'u-j22b','#fff'),nm=textOver(L,[1324,367,131,32],'u-j22b','#F2F3EF'),
-     usd=textOver(L,[1324,396,131,24],'j-14','#F2F3EF'),aed=textOver(L,[1356,431,100,28],'u-j16b','#F2F3EF'),tx=textOver(L,[1236,694,220,26],'u-j16b u-pos','#fff');
+ 'jars-23':(L,s)=>{const tot=textOver(L,[568,153,260,32],'u-j22b','#fff'),nm=textOver(L,[1324,367,131,32],'u-j22b clip','#F2F3EF'),
+     usd=textOver(L,[1324,396,131,24],'j-14 clip','#F2F3EF'),aed=textOver(L,[1356,431,100,28],'u-j16b clip','#F2F3EF'),tx=textOver(L,[1236,694,220,26],'u-j16b u-pos','#fff');
    const added=textOver(L,[632,719,300,24],'j-14','#fff'),ret=textOver(L,[632,883,500,24],'j-14','#fff');
    const am=E('button','u-hit',[1356,868,100,32],L);am.setAttribute('aria-label','Add money to jar');am.onclick=()=>startTopup('home');
    [[568,846,640,64],[1406,803,56,30]].forEach(r=>{const b=E('button','u-hit',r,L);b.setAttribute('aria-label','Your returns');b.onclick=()=>go(PID('jars-11'))});
@@ -325,25 +330,29 @@ Object.assign(UI,{
      nm.textContent=jarName();if(!has)return;tot.textContent=fmt2(100+S.bal)+' AED';usd.textContent=fmt2(S.bal/PEG)+' USD';aed.textContent=fmt2(S.bal)+' AED';
      const last=ST.jar.topups[ST.jar.topups.length-1];tx.textContent='+ '+fmtShort(last.amt)+' AED';
      added.style.display=ret.style.display='block';added.textContent='Added · '+(last.day===ST.jar.day?'Today':dDay(last.day));
-     ret.textContent=S.earning?plus(S.tot)+' so far · Earning a 4.6% variable rate':'Turning on by '+dDay(S.startsOn)})},
+     ret.textContent=S.earning?(S.tot>0?plus(S.tot)+' so far · ':'')+'Earning a 4.6% variable rate':'Turning on by '+dDay(S.startsOn)})},
 });
 /* demo clock + reset in the HUD */
 function demoHud(){const hud=document.getElementById('hud');const box=document.createElement('span');box.id='demo';hud.appendChild(box);
   const lab=document.createElement('span');lab.className='clock';box.appendChild(lab);
   [['+1 day',1],['+1 week',7],['+1 month',30],['+1 year',365]].forEach(([t,n])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{ST.jar.day=Math.min(ST.jar.day+n,3650);save();if(els[cur].sync)els[cur].sync();tick()};box.appendChild(b)});
-  const r=document.createElement('button');r.textContent='Reset demo';r.className='reset';r.onclick=()=>{sessionStorage.removeItem('wxst');location.hash='';location.reload()};hud.appendChild(r);
+  const r=document.createElement('button');r.textContent='Reset demo';r.className='reset';r.onclick=()=>{NOSAVE=true;sessionStorage.removeItem('wxst');location.hash='';location.reload()};hud.appendChild(r);
   function tick(){lab.textContent='Demo clock: '+dClock(ST.jar.day);const id=P[cur]&&P[cur].id;box.style.display=(id==='jars-11'||id==='jars-23')&&ST.jar.topups.length?'inline-flex':'none'}
   return tick}
+
+/* jars-01 forwards to the home-with-jar once money is in; HUD restart starts a clean run */
+function route(i){return P[i]&&P[i].id==='jars-01'&&ST.jar.topups.length?PID('jars-23'):i}
+function freshRun(){NOSAVE=true;sessionStorage.removeItem('wxst');location.hash='#jars-01';location.reload()}
 
 mountUI();
 const demoTick=demoHud();
 let cur=0;
-function show(i){els.forEach((e,j)=>{e.d.classList.toggle('on',j===i);for(const n of [e.s,e.sh,e.bar]) if(n)n.classList.toggle('on',j===i);if(e.sh)e.sh.classList.remove('show')});els[i].d.scrollTop=0;cur=i;if(els[i].sync)els[i].sync();demoTick();
+function show(i){i=route(i);els.forEach((e,j)=>{e.d.classList.toggle('on',j===i);for(const n of [e.s,e.sh,e.bar]) if(n)n.classList.toggle('on',j===i);if(e.sh)e.sh.classList.remove('show')});els[i].d.scrollTop=0;cur=i;if(els[i].sync)els[i].sync();demoTick();
   document.getElementById('label').textContent=P[i].title;}
 function go(i){history.pushState({i},'','#'+P[i].id);show(i)}
 function fromHash(){let h=location.hash.slice(1);if(/^\d+$/.test(h))h='jars-'+h.padStart(2,'0');const i=P.findIndex(p=>p.id===h);return i<0?0:i}
 window.onpopstate=e=>show(e.state&&e.state.i!=null?e.state.i:fromHash());
-document.getElementById('restart').onclick=()=>go(0);document.getElementById('jars').onclick=()=>go(42);document.getElementById('prev').onclick=()=>history.back();
+document.getElementById('restart').onclick=()=>go(0);document.getElementById('jars').onclick=freshRun;document.getElementById('prev').onclick=()=>history.back();
 function fit(){const s=Math.min((innerWidth-40)/1524,(innerHeight-90)/944);document.getElementById('device').style.transform='translate(-50%,-50%) scale('+s+')';}
 addEventListener('resize',fit);fit();show(fromHash());
 setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
