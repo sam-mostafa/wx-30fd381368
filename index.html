@@ -70,15 +70,46 @@ button.u-tile{cursor:pointer}
   background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23454745' stroke-width='1.5'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center}
 .u-sel.has{color:#0E0F0C}.u-sel:focus{border:2px solid #163300;padding-left:15px}.u-sel.bad{border:2px solid #A8200D;padding-left:15px}
 .u-txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:Inter,system-ui,sans-serif;color:#0E0F0C}
-.u-j16{font-size:16px;line-height:24px;letter-spacing:-.8px}
-.u-j16b{font-size:16px;line-height:26px;font-weight:600;letter-spacing:-.5px}
-.u-j22b{font-size:22px;line-height:32px;font-weight:600;letter-spacing:-1.5px}
+.u-j16{font-size:16px;line-height:24px;letter-spacing:-.13px}
+.u-j16b{font-size:16px;line-height:26px;font-weight:600;letter-spacing:-.08px}
+.u-j22b{font-size:22px;line-height:32px;font-weight:600;letter-spacing:-.33px}
 .u-pos{color:#2F5711;text-align:right}
-.u-j22{white-space:normal;text-align:center;font-size:16px;line-height:24px;letter-spacing:-.8px;color:#E8EBE6;padding:2px 4px}
+.u-j22{white-space:normal;text-align:center;font-size:16px;line-height:24px;letter-spacing:-.13px;color:#E8EBE6;padding:2px 4px}
 #toast{position:absolute;left:50%;bottom:28px;transform:translate(-50%,20px);background:#163300;color:#fff;font:600 14px/20px Inter,system-ui,sans-serif;padding:12px 20px;border-radius:24px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:10;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 .hs{transition:backdrop-filter .12s}
 .hs:hover{backdrop-filter:brightness(.95)}
+.j-col{position:absolute}
+.j-card{position:relative;border:1px solid rgba(14,15,12,.12);border-radius:16px;padding:24px 24px 20px;margin-bottom:32px;background:#fff;font-family:Inter,system-ui,sans-serif}
+.j-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.j-h{font:600 20px/28px Inter,system-ui,sans-serif;letter-spacing:-.3px;color:#0E0F0C}
+.j-h2{font:600 16px/24px Inter,system-ui,sans-serif;letter-spacing:-.08px;color:#0E0F0C}
+.j-pill{border:0;border-radius:9999px;background:rgba(22,51,0,.08);font:600 14px/22px Inter,system-ui,sans-serif;letter-spacing:-.15px;color:#0E0F0C;padding:5px 12px;cursor:pointer}
+.j-pill:hover{background:rgba(22,51,0,.14)}
+.j-row{display:flex;align-items:center;gap:16px;width:100%;padding:12px 0;border:0;background:none;text-align:left;font-family:inherit}
+button.j-row{cursor:pointer;border-radius:12px}
+.j-flag{position:relative;flex:0 0 48px;width:48px;height:48px;border-radius:50%;background-size:1728px auto;background-repeat:no-repeat}
+.j-rt{flex:1;min-width:0}
+.j-t1{font:600 16px/24px Inter,system-ui,sans-serif;letter-spacing:-.08px;color:#0E0F0C}
+.j-t2{font:400 14px/22px Inter,system-ui,sans-serif;letter-spacing:-.14px;color:#454745}
+.j-chev{width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%230E0F0C' stroke-width='1.5'%3E%3Cpath d='M6 3l5 5-5 5'/%3E%3C/svg%3E") center no-repeat}
+.j-disc{font:400 14px/22px Inter,system-ui,sans-serif;letter-spacing:-.14px;color:#454745;text-align:center;margin:12px 24px 4px}
+.j-ico{flex:0 0 48px;width:48px;height:48px;border-radius:50%;background:rgba(22,51,0,.08);display:flex;align-items:center;justify-content:center;font:500 22px/1 Inter,system-ui,sans-serif;color:#163300}
+.j-amt{font:600 16px/24px Inter,system-ui,sans-serif;letter-spacing:-.08px;color:#2F5711;white-space:nowrap}
+.j-tx{padding:8px 0}
+.j-int{position:absolute;padding:20px;margin:0}
+.j-badge{font:600 12px/16px Inter,system-ui,sans-serif;padding:4px 10px;border-radius:9999px;background:rgba(22,51,0,.08);color:#454745}
+.j-badge.on{background:#9FE870;color:#163300}
+.j-big{font:600 30px/38px Inter,system-ui,sans-serif;letter-spacing:-.6px;color:#163300}
+.j-spark{display:block;width:100%;height:56px;margin:14px 0 6px}
+.j-kv{display:flex;justify-content:space-between;font:400 14px/22px Inter,system-ui,sans-serif;letter-spacing:-.14px;color:#454745;padding:4px 0;border-top:1px solid rgba(14,15,12,.08)}
+.j-kv b{font-weight:600;color:#0E0F0C}
+.j-note{font:400 13px/20px Inter,system-ui,sans-serif;color:#454745;margin-top:10px;background:rgba(22,51,0,.06);border-radius:10px;padding:10px 12px}
+.j-bal{font:600 38px/46px Inter,system-ui,sans-serif;letter-spacing:-.76px;padding-top:2px}
+.j-14{font:400 14px/22px Inter,system-ui,sans-serif;letter-spacing:-.14px;color:#454745}
+#demo{display:none;gap:6px;align-items:center;margin-left:14px;padding-left:14px;border-left:1px solid rgba(226,235,219,.25)}
+#demo .clock{margin-right:4px}
+#hud button.reset{margin-left:14px;opacity:.8}
 .hs{position:absolute;cursor:pointer;border-radius:12px;background:transparent;border:0}
 .flash .hs{outline:3px solid rgba(159,232,112,.95);background:rgba(159,232,112,.22)}
 #hud{position:fixed;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:10px;align-items:center;color:#E2EBDB;font:500 13px Inter,system-ui;opacity:.85}
@@ -105,7 +136,10 @@ P.forEach((p,i)=>{
   const fl=()=>{for(const n of [d,s]) if(n){n.classList.add('flash');setTimeout(()=>n.classList.remove('flash'),350)}};
   d.addEventListener('click',fl);if(s)s.addEventListener('click',fl);els.push({d,s,sh,bar});});
 /* Real inputs for the Jars with Interest flow. Coordinates are 1728-wide frame px (Figma). */
-const ST={name:'',amt:'',icon:null,tog:[false,false],radio:{src:0,inc:0}};
+const ST={name:'',amt:'',icon:null,tog:[false,false],radio:{src:0,inc:0},jar:{topups:[],day:0},kyc:false,flow:'',pendingAmt:0,lastAmt:0};
+try{Object.assign(ST,JSON.parse(sessionStorage.getItem('wxst')||'{}'))}catch(e){}
+const save=()=>{try{sessionStorage.setItem('wxst',JSON.stringify(ST))}catch(e){}};
+setInterval(save,800);addEventListener('pagehide',save);
 const PID=id=>P.findIndex(p=>p.id===id);
 const SRC=['Employment','Self-employment','Savings and investments','Pension','Support from friends and family','Legal and inheritance','Loans and grants','Property','Government benefits and support'];
 function E(tag,cls,r,par,txt){const e=document.createElement(tag);if(cls)e.className=cls;
@@ -159,7 +193,7 @@ const UI={
  'jars-18':(L,s,p)=>{const inp=E('input','u-amt',[600,306,528,90],L);inp.inputMode='decimal';inp.placeholder='0.00';inp.setAttribute('aria-label','Amount in AED');inp.autocomplete='off';
     const pan=E('div','u-cover',[596,392,536,180],L);pan.style.display='none';
     E('div','u-meta',[4,10,400,22],pan,'Free, no fees to pay');E('div','u-meta',[4,56,400,22],pan,'Should arrive in seconds');
-    const go20=()=>go(PID('jars-20'));const b=E('button','u-btn',[4,123,528,48],pan,'Continue');b.onclick=go20;
+    const go20=()=>{ST.pendingAmt=num(ST.amt);save();go(PID(ST.kyc?'jars-22':'jars-20'))};const b=E('button','u-btn',[4,123,528,48],pan,'Continue');b.onclick=go20;
     const ok=()=>parseFloat(ST.amt.replace(/,/g,''))>0;
     function upd(){inp.value=ST.amt;inp.style.fontSize=(ST.amt.length>8?54:72)+'px';pan.style.display=ok()?'block':'none'}
     inp.oninput=()=>{let v=inp.value.replace(/[^\d.]/g,'');const i=v.indexOf('.');if(i>=0)v=v.slice(0,i+1)+v.slice(i+1).replace(/\./g,'').slice(0,2);
@@ -225,22 +259,86 @@ Object.assign(UI,{
  '43-help':(L,s)=>{const i=plainSearch(L,[553,199,699,40],16);i.onkeydown=e=>{if(e.key==='Enter'&&i.value.trim())toast('Help search isn’t part of this demo.')}},
 });
 
-/* ---------- carry jar name + amount into later Jars screens ---------- */
+/* ---------- live jar: top-ups, demo clock, daily interest ---------- */
+const PEG=3.6725, RATE=0.046, CAP=100000, BASE=new Date(2026,11,11);
 const jarName=()=>ST.name.trim()||'Saving';
-const jarAmt=()=>ST.amt?num(ST.amt):100;
+const dOf=n=>{const d=new Date(BASE);d.setDate(d.getDate()+n);return d};
+const dDay=n=>dOf(n).toLocaleDateString('en-GB',{day:'numeric',month:'long'});
+const dClock=n=>dOf(n).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const plus=v=>'+ '+fmtShort(Math.round(v*100)/100)+' AED';
+function sim(){const J=ST.jar,rows=[],series=[];let bal=0,tot=0,today=0;
+  for(let t=0;t<=J.day;t++){
+    if(t>0){const on=J.topups.filter(x=>x.day<=t-3).reduce((a,x)=>a+x.amt,0)+tot;const i=on*RATE/365;   // day t-1 earned, credited on t
+      if(i>0){bal+=i;tot+=i;rows.push({k:'int',day:t,amt:i});if(t===J.day)today=i}}
+    J.topups.forEach(x=>{if(x.day===t){bal+=x.amt;rows.push({k:'top',day:t,amt:x.amt})}});
+    if(J.topups.length&&t>=Math.min(...J.topups.map(x=>x.day)))series.push(bal);}
+  const pend=J.topups.filter(x=>x.day+2>J.day);const startsOn=pend.length?Math.min(...pend.map(x=>x.day+2)):null;
+  return {bal,tot,today,rows:rows.reverse(),series,startsOn,earning:J.topups.some(x=>x.day+2<=J.day)}}
+function flag(par,r,pid,pos){const f=E('div','j-flag',r,par);const p=P[PID(pid)];f.style.backgroundImage='url('+p.src+')';f.style.backgroundPosition=pos;return f}
+function startTopup(back){ST.flow=back||'jar';ST.amt='';save();go(PID('jars-18'))}
 Object.assign(UI,{
- 'jars-11':(L,s)=>{const t=textOver(L,[516,132,420,24],'u-j16','#fff');s.push(()=>{t.style.display=ST.name.trim()?'block':'none';t.textContent=jarName()})},
+ 'jars-11':(L,s)=>{
+   const nm=textOver(L,[516,132,420,24],'u-j16','#fff'),hd=textOver(L,[470,189,520,50],'j-bal','#fff');
+   const main=E('div','u-cover',[466,300,708,780],L),side=E('div','u-cover',[1205,552,352,528],L);
+   const add=E('button','u-hit',[1263,195,76,95],L);add.setAttribute('aria-label','Add money');add.onclick=()=>startTopup();
+   [['Move',1363],['Send',1463]].forEach(([t,x])=>{const b=E('button','u-hit',[x,195,76,95],L);b.setAttribute('aria-label',t);b.onclick=()=>toast(t+' isn’t part of this demo.')});
+   function render(){const has=ST.jar.topups.length>0,S=sim();
+     nm.style.display=ST.name.trim()?'block':'none';nm.textContent=jarName();
+     [hd,main,side].forEach(e=>e.style.display=has?'block':'none');if(!has)return;
+     hd.textContent=fmt2(S.bal/PEG)+' USD';
+     const status=S.startsOn!=null&&!S.earning?'Interest turns on by '+dDay(S.startsOn):'Earning a 4.6% variable rate';
+     main.innerHTML='';const col=E('div','j-col',[6,17,696,null],main);col.style.height='auto';
+     // currencies
+     const c1=E('div','j-card',null,col);const h=E('div','j-head',null,c1);E('div','j-h',null,h,'Currencies');const ac=E('button','j-pill',null,h,'Add currency');ac.onclick=()=>go(PID('jars-12'));
+     const row=(fl,amt,sub,onclick)=>{const r=E(onclick?'button':'div','j-row',null,c1);fl(r);const t=E('div','j-rt',null,r);E('div','j-t1',null,t,amt);E('div','j-t2',null,t,sub);E('i','j-chev',null,r);if(onclick)r.onclick=onclick;return r};
+     row(r=>flag(r,null,'jars-12','-603px -309px'),fmtShort(Math.round(S.bal*100)/100)+' AED','UAE dirham • '+status);
+     row(r=>flag(r,null,'jars-11','-497px -404px'),'0 USD','United States dollar • Earn a 4.6% variable rate');
+     E('p','j-disc',null,c1,'Past performance doesn’t guarantee growth and capital may be at risk. For more details on how the rate is calculated, choose a currency.');
+     // transactions
+     const c2=E('div','j-card',null,col);E('div','j-head',null,c2).appendChild(E('div','j-h',null,null,'Transactions'));
+     S.rows.slice(0,4).forEach(x=>{const r=E('div','j-row j-tx',null,c2);E('div','j-ico',null,r,x.k==='top'?'+':'%');const t=E('div','j-rt',null,r);
+       E('div','j-t1',null,t,x.k==='top'?'To AED':'Interest');E('div','j-t2',null,t,(x.k==='top'?'Added · ':'Returns · ')+dDay(x.day));E('div','j-amt',null,r,plus(x.amt))});
+     // interest card
+     side.innerHTML='';const c3=E('div','j-card j-int',[6,5,340,null],side);c3.style.height='auto';
+     const top=E('div','j-head',null,c3);E('div','j-h2',null,top,'Interest');E('span','j-badge'+(S.earning?' on':''),null,top,S.earning?'On':'Starts '+dOf(S.startsOn).toLocaleDateString('en-GB',{day:'numeric',month:'short'}));
+     E('div','j-big',null,c3,plus(S.tot));E('div','j-t2',null,c3,'Total returns so far');
+     if(S.series.length>1){const w=292,h=56,mn=Math.min(...S.series),mx=Math.max(...S.series),k=mx-mn||1;
+       const pts=S.series.map((v,i)=>[(i/(S.series.length-1))*w,h-4-((v-mn)/k)*(h-8)]);const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+       const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('viewBox',`0 0 ${w} ${h}`);sv.setAttribute('class','j-spark');
+       sv.innerHTML=`<path d="${d} L${w} ${h} L0 ${h}Z" fill="#9FE870" fill-opacity=".35"/><path d="${d}" fill="none" stroke="#163300" stroke-width="2"/>`;c3.appendChild(sv)}
+     const kv=(k,v)=>{const r=E('div','j-kv',null,c3);E('span',null,null,r,k);E('b',null,null,r,v)};
+     kv('Today',plus(S.today));kv('Rate','4.6% variable');kv('Over a year, at today’s rate',plus(S.bal*RATE));
+     if(S.bal>CAP)E('p','j-note',null,c3,'Anything over 100,000 AED can still earn up to 4.6% a year. This is a variable return and isn’t covered by the top-up.');
+   }
+   s.push(render);L._render=render},
  'jars-22':(L,s)=>{const t=textOver(L,[596,574,536,76],'u-j22','#163300');
-   s.push(()=>{t.textContent=`That’s ${fmtShort(jarAmt())} AED added to ${jarName()}. After your top-up arrives, it’ll take up to 2 working days for Interest to turn on. You can keep using your money in the meantime.`})},
- 'jars-23':(L,s)=>{const tot=textOver(L,[568,153,260,32],'u-j22b','#fff'),card=textOver(L,[616,498,200,26],'u-j16b','#F2F3EF'),
-     nm=textOver(L,[1324,367,131,32],'u-j22b','#F2F3EF'),tx=textOver(L,[1236,694,220,26],'u-j16b u-pos','#fff');
-   s.push(()=>{const a=!!ST.amt,n=!!ST.name.trim();[tot,card,tx].forEach(e=>e.style.display=a?'block':'none');nm.style.display=n?'block':'none';
-     tot.textContent=card.textContent=fmt2(jarAmt())+' AED';tx.textContent='+ '+fmtShort(jarAmt())+' AED';nm.textContent=jarName()})},
+   const ok=E('button','u-hit',[733,680,262,48],L);ok.setAttribute('aria-label','OK');ok.onclick=()=>{const to=ST.flow==='home'?'jars-23':ST.flow==='jar'?'jars-11':'jars-23';ST.flow='';save();go(PID(to))};
+   s.push(()=>{if(ST.pendingAmt>0){ST.jar.topups.push({amt:ST.pendingAmt,day:ST.jar.day});ST.lastAmt=ST.pendingAmt;ST.pendingAmt=0;ST.kyc=true;save()}
+     t.textContent=`That’s ${fmtShort(ST.lastAmt||100)} AED added to ${jarName()}. After your top-up arrives, it’ll take up to 2 working days for Interest to turn on. You can keep using your money in the meantime.`})},
+ 'jars-23':(L,s)=>{const tot=textOver(L,[568,153,260,32],'u-j22b','#fff'),nm=textOver(L,[1324,367,131,32],'u-j22b','#F2F3EF'),
+     usd=textOver(L,[1324,396,131,24],'j-14','#F2F3EF'),aed=textOver(L,[1356,431,100,28],'u-j16b','#F2F3EF'),tx=textOver(L,[1236,694,220,26],'u-j16b u-pos','#fff');
+   const added=textOver(L,[632,719,300,24],'j-14','#fff'),ret=textOver(L,[632,883,500,24],'j-14','#fff');
+   const am=E('button','u-hit',[1356,868,100,32],L);am.setAttribute('aria-label','Add money to jar');am.onclick=()=>startTopup('home');
+   [[568,846,640,64],[1406,803,56,30]].forEach(r=>{const b=E('button','u-hit',r,L);b.setAttribute('aria-label','Your returns');b.onclick=()=>go(PID('jars-11'))});
+   const card=E('button','u-hit j-cardhit',[1308,273,150,326],L);card.setAttribute('aria-label','Open jar '+jarName());card.onclick=()=>go(PID('jars-11'));
+   s.push(()=>{const has=ST.jar.topups.length>0,S=sim();[tot,usd,aed,tx,added,ret].forEach(e=>e.style.display=has?'block':'none');nm.style.display=ST.name.trim()?'block':'none';
+     nm.textContent=jarName();if(!has)return;tot.textContent=fmt2(100+S.bal)+' AED';usd.textContent=fmt2(S.bal/PEG)+' USD';aed.textContent=fmt2(S.bal)+' AED';
+     const last=ST.jar.topups[ST.jar.topups.length-1];tx.textContent='+ '+fmtShort(last.amt)+' AED';
+     added.style.display=ret.style.display='block';added.textContent='Added · '+(last.day===ST.jar.day?'Today':dDay(last.day));
+     ret.textContent=S.earning?plus(S.tot)+' so far · Earning a 4.6% variable rate':'Turning on by '+dDay(S.startsOn)})},
 });
+/* demo clock + reset in the HUD */
+function demoHud(){const hud=document.getElementById('hud');const box=document.createElement('span');box.id='demo';hud.appendChild(box);
+  const lab=document.createElement('span');lab.className='clock';box.appendChild(lab);
+  [['+1 day',1],['+1 week',7],['+1 month',30],['+1 year',365]].forEach(([t,n])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{ST.jar.day=Math.min(ST.jar.day+n,3650);save();if(els[cur].sync)els[cur].sync();tick()};box.appendChild(b)});
+  const r=document.createElement('button');r.textContent='Reset demo';r.className='reset';r.onclick=()=>{sessionStorage.removeItem('wxst');location.hash='';location.reload()};hud.appendChild(r);
+  function tick(){lab.textContent='Demo clock: '+dClock(ST.jar.day);const id=P[cur]&&P[cur].id;box.style.display=(id==='jars-11'||id==='jars-23')&&ST.jar.topups.length?'inline-flex':'none'}
+  return tick}
 
 mountUI();
+const demoTick=demoHud();
 let cur=0;
-function show(i){els.forEach((e,j)=>{e.d.classList.toggle('on',j===i);for(const n of [e.s,e.sh,e.bar]) if(n)n.classList.toggle('on',j===i);if(e.sh)e.sh.classList.remove('show')});els[i].d.scrollTop=0;cur=i;if(els[i].sync)els[i].sync();
+function show(i){els.forEach((e,j)=>{e.d.classList.toggle('on',j===i);for(const n of [e.s,e.sh,e.bar]) if(n)n.classList.toggle('on',j===i);if(e.sh)e.sh.classList.remove('show')});els[i].d.scrollTop=0;cur=i;if(els[i].sync)els[i].sync();demoTick();
   document.getElementById('label').textContent=P[i].title;}
 function go(i){history.pushState({i},'','#'+P[i].id);show(i)}
 function fromHash(){let h=location.hash.slice(1);if(/^\d+$/.test(h))h='jars-'+h.padStart(2,'0');const i=P.findIndex(p=>p.id===h);return i<0?0:i}
