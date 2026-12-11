@@ -52,7 +52,7 @@ let cur=0;
 function show(i){els.forEach((e,j)=>{e.d.classList.toggle('on',j===i);for(const n of [e.s,e.sh,e.bar]) if(n)n.classList.toggle('on',j===i);if(e.sh)e.sh.classList.remove('show')});els[i].d.scrollTop=0;cur=i;
   document.getElementById('label').textContent=P[i].title;}
 function go(i){history.pushState({i},'','#'+P[i].id);show(i)}
-function fromHash(){const h=location.hash.slice(1);const i=P.findIndex(p=>p.id===h);return i<0?0:i}
+function fromHash(){let h=location.hash.slice(1);if(/^\d+$/.test(h))h='jars-'+h.padStart(2,'0');const i=P.findIndex(p=>p.id===h);return i<0?0:i}
 window.onpopstate=e=>show(e.state&&e.state.i!=null?e.state.i:fromHash());
 document.getElementById('restart').onclick=()=>go(0);document.getElementById('jars').onclick=()=>go(42);document.getElementById('prev').onclick=()=>history.back();
 function fit(){const s=Math.min((innerWidth-40)/1524,(innerHeight-90)/944);document.getElementById('device').style.transform='translate(-50%,-50%) scale('+s+')';}
